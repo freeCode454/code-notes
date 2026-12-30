@@ -172,6 +172,7 @@ dialog button {
   inset: 0;
   z-index: -1;
   background: url(/valley.webp) center/100% 100% no-repeat;
+  mask-image: linear-gradient(95deg, transparent 25%, #0004 43%, black 60%);
 }
 .hero h1 {
   font: 700 clamp(30px, 3.4vw, 46px)/1.35 var(--serif);
@@ -536,13 +537,13 @@ main {
     margin-top: 40px;
   }
   .hero {
-    height: 310px;
+    height: 342px;
     padding: 25px 6%;
     justify-content: flex-start;
     border-radius: 18px;
   }
   .hero:before {
-    top: 26%;
+    top: 36%;
     background-size: auto 100%;
     background-position: 87% 0;
     mask-image: linear-gradient(transparent, #000 38%);

@@ -1,0 +1,132 @@
+body {
+  margin: 0;
+  background: #f5f6f3;
+  color: #263b31;
+  font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+}
+.login {
+  background:
+    linear-gradient(#18362b2b, #182f291a),
+    url(/valley.webp) center/cover;
+  display: grid;
+  min-height: 100svh;
+  place-items: center;
+}
+.panel {
+  background: #fff;
+  border: 1px solid #e4eae5;
+  border-radius: 20px;
+  padding: clamp(16px, 3vw, 34px);
+  box-shadow: 0 8px 40px #183a2507;
+}
+.login .panel {
+  box-sizing: border-box;
+  width: min(415px, 92vw);
+}
+.logo {
+  font:
+    700 20px Georgia,
+    "Songti SC",
+    serif;
+  color: #355f49 !important;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-right: auto;
+}
+.logo:before {
+  content: "";
+  width: 36px;
+  height: 36px;
+  background: url(/icon.svg) center/contain;
+}
+.login h1 {
+  font-size: 25px;
+  margin: 30px 0 22px;
+}
+.login .ant-alert {
+  margin-bottom: 15px;
+}
+.dashboard {
+  width: min(1120px, 94%);
+  margin: auto;
+  padding: 26px 0;
+}
+.dashboard header,
+.filters,
+.editor-head,
+.format {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.dashboard header,
+.filters {
+  margin-bottom: 24px;
+}
+.dashboard h1 {
+  margin: 0 auto 0 0;
+  font-size: 24px;
+}
+.filters .ant-input-search {
+  max-width: 300px;
+}
+.writer {
+  max-width: 950px;
+}
+.editor-head {
+  margin-bottom: 18px;
+}
+.writer .ant-input.title {
+  font-size: 24px;
+  font-weight: 600;
+}
+.writer .ant-input,
+.writer .ant-select,
+.writer .ant-alert {
+  margin-bottom: 14px;
+}
+.writer .ant-select {
+  min-width: 160px;
+  margin-right: 16px;
+}
+.format {
+  gap: 4px;
+  padding: 8px;
+  background: #f6f8f5;
+  border-radius: 8px;
+}
+.ProseMirror {
+  min-height: 300px;
+  padding: 8px;
+  outline: none;
+}
+.ProseMirror:focus-visible {
+  box-shadow: inset 0 0 0 2px #81a790;
+  border-radius: 8px;
+}
+.preview {
+  max-width: 800px;
+  margin: auto;
+}
+.preview h1 {
+  overflow-wrap: anywhere;
+}
+.preview img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+.state {
+  margin-left: auto;
+  color: #566d60;
+}
+@media (max-width: 660px) {
+  .dashboard .logo {
+    width: 100%;
+  }
+  .dashboard .ant-btn {
+    font-size: 14px;
+  }
+}
