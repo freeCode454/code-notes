@@ -16,6 +16,7 @@ type Draft = {
   cover: string;
   body: JSONContent;
   published: boolean;
+  current?: boolean;
 };
 const blank: Draft = {
   id: null,
@@ -32,7 +33,9 @@ export function Editor({ initial = blank }: { initial?: Draft }) {
   const [dirty, setDirty] = useState(false),
     [busy, setBusy] = useState(false),
     [error, setError] = useState(""),
-    [notice, setNotice] = useState("");
+    [notice, setNotice] = useState(
+      initial.current ? "已发布" : initial.id ? "草稿已保存" : "",
+    );
   const edits = useRef(0),
     saving = useRef(false);
   function patch(change: Partial<Draft>) {

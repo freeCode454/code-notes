@@ -2,7 +2,6 @@
 import { admin } from "@/lib/auth";
 import { validate } from "@/lib/draft";
 import { db } from "@/lib/db";
-import { revalidatePath } from "next/cache";
 import { randomUUID } from "node:crypto";
 export async function savePost(value: unknown) {
   if (!(await admin()))
@@ -52,15 +51,7 @@ export async function savePost(value: unknown) {
     }
     return { id: postId, version: next, slug: post.slug };
   });
-  if ("id" in result && action !== "save") {
-    for (const path of [
-      "/",
-      "/archive",
-      "/posts",
-      "/feed.xml",
-      "/posts/" + result.slug,
-    ])
-      revalidatePath(path);
-  }
+  // Public routes read from PostgreSQL on every request. Revalidating here
+  // would remount a newly saved editor after its URL changed from /new.
   return result;
 }

@@ -13,7 +13,7 @@ export default async function Edit({
   if (id === "new") return <Editor />;
   const post = await db.post.findUnique({
     where: { id },
-    include: { draft: true },
+    include: { draft: true, published: { select: { version: true } } },
   });
   if (!post?.draft) notFound();
   const { version, title, summary, category, cover, body } = post.draft;
@@ -28,6 +28,7 @@ export default async function Edit({
         cover,
         body: body as JSONContent,
         published: !!post.publishedId,
+        current: post.published?.version === version,
       }}
     />
   );
